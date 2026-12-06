@@ -3,6 +3,7 @@ const lightbox = document.querySelector(".lightbox");
 
 if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
   const images = Array.from(gallery.querySelectorAll(".lightbox-image"));
+  const fullscreenSurface = lightbox.querySelector(".lightbox-fullscreen");
   const viewerImage = lightbox.querySelector(".fullscreen-image");
   const backgroundImage = lightbox.querySelector(".lightbox-background img");
   const counter = lightbox.querySelector(".lightbox-counter");
@@ -14,6 +15,7 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
   let touchStart;
 
   if (
+    fullscreenSurface instanceof HTMLElement &&
     viewerImage instanceof HTMLImageElement &&
     counter instanceof HTMLElement &&
     closeButton instanceof HTMLButtonElement &&
@@ -38,12 +40,34 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
 
     const stepImage = (direction) => showImage(currentIndex + direction);
 
+    const enterFullscreen = async () => {
+      if (!document.fullscreenEnabled || typeof fullscreenSurface.requestFullscreen !== "function") {
+        return;
+      }
+
+      try {
+        await fullscreenSurface.requestFullscreen();
+      } catch (error) {
+        console.error("Could not enter fullscreen image viewer.", error);
+        return;
+      }
+
+      if (!lightbox.open && document.fullscreenElement === fullscreenSurface) {
+        try {
+          await document.exitFullscreen();
+        } catch (error) {
+          console.error("Could not exit fullscreen image viewer.", error);
+        }
+      }
+    };
+
     const openImage = (image) => {
       const index = images.indexOf(image);
       if (index < 0) return;
 
       showImage(index);
       lightbox.showModal();
+      void enterFullscreen();
       document.body.classList.add("no-scroll");
       returnToTopButton?.classList.add("hidden");
       closeButton.focus();
@@ -77,6 +101,11 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
     });
 
     lightbox.addEventListener("close", () => {
+      if (document.fullscreenElement === fullscreenSurface) {
+        void document.exitFullscreen().catch((error) => {
+          console.error("Could not exit fullscreen image viewer.", error);
+        });
+      }
       document.body.classList.remove("no-scroll");
       returnToTopButton?.classList.remove("hidden");
     });
