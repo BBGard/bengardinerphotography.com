@@ -119,17 +119,17 @@ const { images, title } = Astro.props;
       max-height: none;
       object-fit: cover;
       filter: blur(24px) brightness(0.55);
-      transform: scale(1.08);
-      animation: lightbox-drift 32s ease-in-out infinite alternate;
+      transform: scale(1.04);
+      animation: lightbox-drift 50s ease-in-out infinite alternate;
     }
 
     @keyframes lightbox-drift {
       from {
-        transform: scale(1.08) translate3d(-0.5%, 0, 0);
+        transform: scale(1.04) translate3d(-0.2%, 0, 0);
       }
 
       to {
-        transform: scale(1.14) translate3d(0.5%, -0.5%, 0);
+        transform: scale(1.08) translate3d(0.2%, -0.2%, 0);
       }
     }
 
@@ -158,7 +158,9 @@ const { images, title } = Astro.props;
 
     .lightbox.image-opening-fit .fullscreen-image {
       object-fit: contain;
-      animation: lightbox-fill-to-fit 9s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+      animation:
+        lightbox-fill-to-fit 10s cubic-bezier(0.22, 0.61, 0.36, 1) forwards,
+        lightbox-image-reveal 800ms ease-out both;
     }
 
     @keyframes lightbox-fill-to-fit {
@@ -168,6 +170,16 @@ const { images, title } = Astro.props;
 
       to {
         transform: scale(1);
+      }
+    }
+
+    @keyframes lightbox-image-reveal {
+      from {
+        opacity: 0.88;
+      }
+
+      to {
+        opacity: 1;
       }
     }
 
@@ -181,7 +193,7 @@ const { images, title } = Astro.props;
       z-index: 1;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.5s ease;
     }
 
     .lightbox-counter {
@@ -209,6 +221,7 @@ const { images, title } = Astro.props;
       border: 1px solid rgba(245, 243, 237, 0.45);
       border-radius: 50%;
       background: rgba(37, 43, 37, 0.72);
+      backdrop-filter: blur(10px);
       color: var(--secondary);
       cursor: pointer;
       font-family: var(--font-primary);

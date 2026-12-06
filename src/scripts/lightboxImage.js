@@ -54,7 +54,7 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
       );
       const oppositeOrientations =
         (imageWidth > imageHeight) !== (viewportWidth > viewportHeight);
-      const startScale = Math.min(coverScale, oppositeOrientations ? 1.08 : 1.25);
+      const startScale = Math.min(coverScale, oppositeOrientations ? 1.05 : 1.16);
 
       setImageSizing("fit");
       viewerImage.style.setProperty("--lightbox-start-scale", String(startScale));
@@ -68,7 +68,7 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
       window.clearTimeout(controlsTimer);
       controlsTimer = window.setTimeout(
         () => lightbox.classList.remove("controls-visible"),
-        2500
+        3000
       );
     };
 
