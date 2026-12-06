@@ -44,10 +44,17 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
 
       const imageWidth = image.naturalWidth || image.width;
       const imageHeight = image.naturalHeight || image.height;
-      const viewportRatio =
-        fullscreenSurface.clientWidth / fullscreenSurface.clientHeight;
+      const viewportWidth = fullscreenSurface.clientWidth;
+      const viewportHeight = fullscreenSurface.clientHeight;
+      const viewportRatio = viewportWidth / viewportHeight;
       const imageRatio = imageWidth / imageHeight;
-      const startScale = Math.max(imageRatio / viewportRatio, viewportRatio / imageRatio);
+      const coverScale = Math.max(
+        imageRatio / viewportRatio,
+        viewportRatio / imageRatio
+      );
+      const oppositeOrientations =
+        (imageWidth > imageHeight) !== (viewportWidth > viewportHeight);
+      const startScale = Math.min(coverScale, oppositeOrientations ? 1.08 : 1.25);
 
       setImageSizing("fit");
       viewerImage.style.setProperty("--lightbox-start-scale", String(startScale));
