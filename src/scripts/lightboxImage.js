@@ -10,8 +10,11 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
   const closeButton = lightbox.querySelector(".close-modal-button");
   const previousButton = lightbox.querySelector(".lightbox-previous");
   const nextButton = lightbox.querySelector(".lightbox-next");
+  const fitButton = lightbox.querySelector(".lightbox-fit");
+  const fillButton = lightbox.querySelector(".lightbox-fill");
   const returnToTopButton = document.querySelector(".return-to-top");
   let currentIndex = 0;
+  let controlsTimer;
   let touchStart;
 
   if (
@@ -20,8 +23,48 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
     counter instanceof HTMLElement &&
     closeButton instanceof HTMLButtonElement &&
     previousButton instanceof HTMLButtonElement &&
-    nextButton instanceof HTMLButtonElement
+    nextButton instanceof HTMLButtonElement &&
+    fitButton instanceof HTMLButtonElement &&
+    fillButton instanceof HTMLButtonElement
   ) {
+    const setImageSizing = (mode) => {
+      const fitImage = mode === "fit";
+      lightbox.classList.remove("image-opening-fit");
+      viewerImage.style.removeProperty("--lightbox-start-scale");
+      lightbox.classList.toggle("image-fit", fitImage);
+      fitButton.setAttribute("aria-pressed", String(fitImage));
+      fillButton.setAttribute("aria-pressed", String(!fitImage));
+    };
+
+    const animateFillToFit = (image) => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setImageSizing("fit");
+        return;
+      }
+
+      const imageWidth = image.naturalWidth || image.width;
+      const imageHeight = image.naturalHeight || image.height;
+      const viewportRatio =
+        fullscreenSurface.clientWidth / fullscreenSurface.clientHeight;
+      const imageRatio = imageWidth / imageHeight;
+      const startScale = Math.max(imageRatio / viewportRatio, viewportRatio / imageRatio);
+
+      setImageSizing("fit");
+      viewerImage.style.setProperty("--lightbox-start-scale", String(startScale));
+      lightbox.classList.add("image-opening-fit");
+    };
+
+    const showControls = () => {
+      if (!lightbox.open) return;
+
+      lightbox.classList.add("controls-visible");
+      window.clearTimeout(controlsTimer);
+      controlsTimer = window.setTimeout(
+        () => lightbox.classList.remove("controls-visible"),
+        2500
+      );
+    };
+
     const showImage = (index) => {
       currentIndex = (index + images.length) % images.length;
       const image = images[currentIndex];
@@ -36,20 +79,24 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
       viewerImage.alt = image.alt;
       backgroundImage.src = imageSource;
       counter.textContent = `${currentIndex + 1} / ${images.length}`;
+      return image;
     };
 
-    const stepImage = (direction) => showImage(currentIndex + direction);
+    const stepImage = (direction) => {
+      const image = showImage(currentIndex + direction);
+      if (image instanceof HTMLImageElement) animateFillToFit(image);
+    };
 
-    const enterFullscreen = async () => {
-      if (!document.fullscreenEnabled || typeof fullscreenSurface.requestFullscreen !== "function") {
-        return;
-      }
-
-      try {
-        await fullscreenSurface.requestFullscreen();
-      } catch (error) {
-        console.error("Could not enter fullscreen image viewer.", error);
-        return;
+    const enterFullscreen = async (image) => {
+      if (
+        document.fullscreenEnabled &&
+        typeof fullscreenSurface.requestFullscreen === "function"
+      ) {
+        try {
+          await fullscreenSurface.requestFullscreen();
+        } catch (error) {
+          console.error("Could not enter fullscreen image viewer.", error);
+        }
       }
 
       if (!lightbox.open && document.fullscreenElement === fullscreenSurface) {
@@ -59,6 +106,8 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
           console.error("Could not exit fullscreen image viewer.", error);
         }
       }
+
+      if (lightbox.open) animateFillToFit(image);
     };
 
     const openImage = (image) => {
@@ -67,7 +116,8 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
 
       showImage(index);
       lightbox.showModal();
-      void enterFullscreen();
+      showControls();
+      void enterFullscreen(image);
       document.body.classList.add("no-scroll");
       returnToTopButton?.classList.add("hidden");
       closeButton.focus();
@@ -95,12 +145,27 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
     closeButton.addEventListener("click", () => lightbox.close());
     previousButton.addEventListener("click", () => stepImage(-1));
     nextButton.addEventListener("click", () => stepImage(1));
+    fitButton.addEventListener("click", () => {
+      setImageSizing("fit");
+      showControls();
+    });
+    fillButton.addEventListener("click", () => {
+      setImageSizing("fill");
+      showControls();
+    });
+
+    fullscreenSurface.addEventListener("pointermove", showControls);
+    fullscreenSurface.addEventListener("pointerdown", showControls);
 
     lightbox.addEventListener("click", (event) => {
       if (event.target === lightbox) lightbox.close();
     });
 
     lightbox.addEventListener("close", () => {
+      window.clearTimeout(controlsTimer);
+      lightbox.classList.remove("controls-visible");
+      lightbox.classList.remove("image-opening-fit");
+      viewerImage.style.removeProperty("--lightbox-start-scale");
       if (document.fullscreenElement === fullscreenSurface) {
         void document.exitFullscreen().catch((error) => {
           console.error("Could not exit fullscreen image viewer.", error);
@@ -112,6 +177,7 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
 
     document.addEventListener("keydown", (event) => {
       if (!lightbox.open) return;
+      showControls();
       if (event.key === "Escape") {
         event.preventDefault();
         lightbox.close();
@@ -146,6 +212,13 @@ if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
 
     viewerImage.addEventListener("pointercancel", () => {
       touchStart = undefined;
+    });
+
+    viewerImage.addEventListener("animationend", (event) => {
+      if (event.animationName !== "lightbox-fill-to-fit") return;
+
+      lightbox.classList.remove("image-opening-fit");
+      viewerImage.style.removeProperty("--lightbox-start-scale");
     });
   }
 }

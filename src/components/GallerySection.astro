@@ -34,13 +34,17 @@ const { images, title } = Astro.props;
         <img src="" alt="" />
       </div>
       <div class="lightbox-content">
-        <button class="close-modal-button" type="button" aria-label="Close image viewer">&times;</button>
-        <button class="lightbox-previous" type="button" aria-label="Previous image">&#8592;</button>
-        <figure class="lightbox-figure">
-          <img class="fullscreen-image" src="" alt="" />
-          <figcaption class="lightbox-counter" aria-live="polite"></figcaption>
-        </figure>
-        <button class="lightbox-next" type="button" aria-label="Next image">&#8594;</button>
+        <img class="fullscreen-image" src="" alt="" />
+        <div class="lightbox-controls">
+          <div class="lightbox-sizing-controls" role="group" aria-label="Image sizing">
+            <button class="lightbox-fit" type="button" aria-pressed="false">Fit</button>
+            <button class="lightbox-fill" type="button" aria-pressed="true">Fill</button>
+          </div>
+          <button class="close-modal-button" type="button" aria-label="Close image viewer">&times;</button>
+          <button class="lightbox-previous" type="button" aria-label="Previous image">&#8592;</button>
+          <span class="lightbox-counter" aria-live="polite"></span>
+          <button class="lightbox-next" type="button" aria-label="Next image">&#8594;</button>
+        </div>
       </div>
     </div>
   </dialog>
@@ -130,86 +134,152 @@ const { images, title } = Astro.props;
     }
 
     .lightbox-content {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: minmax(3rem, 1fr) minmax(0, 5fr) minmax(3rem, 1fr);
-      align-items: center;
-      justify-items: center;
-      width: 100%;
-      height: 100%;
-      padding: 4.5rem 1rem 2rem;
-    }
-
-    .lightbox-figure {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      min-width: 0;
-      margin: 0;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
     }
 
     .lightbox .fullscreen-image {
+      position: absolute;
+      inset: 0;
       display: block;
-      width: auto;
-      height: auto;
-      max-width: calc(100vw - 8rem);
-      max-height: calc(100dvh - 8rem);
-      object-fit: contain;
-      border: 1px solid rgba(245, 243, 237, 0.18);
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      object-fit: cover;
+      object-position: center;
       touch-action: pan-y;
     }
 
+    .lightbox.image-fit .fullscreen-image {
+      object-fit: contain;
+    }
+
+    .lightbox.image-opening-fit .fullscreen-image {
+      object-fit: contain;
+      animation: lightbox-fill-to-fit 7s ease-out forwards;
+    }
+
+    @keyframes lightbox-fill-to-fit {
+      from {
+        transform: scale(var(--lightbox-start-scale, 1));
+      }
+
+      to {
+        transform: scale(1);
+      }
+    }
+
+    .lightbox.controls-visible .lightbox-controls {
+      opacity: 1;
+    }
+
+    .lightbox-controls {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
     .lightbox-counter {
-      padding-top: 1rem;
+      position: absolute;
+      bottom: max(1.5rem, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
       color: rgba(245, 243, 237, 0.7);
       font-size: 0.7rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
+      pointer-events: auto;
     }
 
     .close-modal-button,
     .lightbox-previous,
-    .lightbox-next {
+    .lightbox-next,
+    .lightbox-fit,
+    .lightbox-fill {
       display: grid;
       place-items: center;
-      width: 3rem;
+      min-width: 3rem;
       height: 3rem;
-      padding: 0;
+      padding: 0 0.8rem;
       border: 1px solid rgba(245, 243, 237, 0.45);
       border-radius: 50%;
       background: rgba(37, 43, 37, 0.72);
       color: var(--secondary);
       cursor: pointer;
       font-family: var(--font-primary);
-      font-size: 1.4rem;
+      font-size: 0.8rem;
       line-height: 1;
       transition: background-color 0.2s ease, border-color 0.2s ease;
-      z-index: 1;
+      pointer-events: auto;
     }
 
     .close-modal-button:hover,
     .lightbox-previous:hover,
-    .lightbox-next:hover {
+    .lightbox-next:hover,
+    .lightbox-fit:hover,
+    .lightbox-fill:hover {
+      background: var(--color-green);
+      border-color: var(--color-green);
+    }
+
+    .lightbox-sizing-controls {
+      position: absolute;
+      top: max(1.25rem, env(safe-area-inset-top));
+      left: max(1.5rem, env(safe-area-inset-left));
+      display: flex;
+      gap: 0.5rem;
+      pointer-events: auto;
+    }
+
+    .lightbox-fit,
+    .lightbox-fill {
+      min-width: 4rem;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .lightbox-fit[aria-pressed="true"],
+    .lightbox-fill[aria-pressed="true"] {
       background: var(--color-green);
       border-color: var(--color-green);
     }
 
     .close-modal-button {
       position: absolute;
-      top: 1.25rem;
-      right: 1.5rem;
+      top: max(1.25rem, env(safe-area-inset-top));
+      right: max(1.5rem, env(safe-area-inset-right));
       font-size: 1.8rem;
     }
 
     .close-modal-button:focus-visible,
     .lightbox-previous:focus-visible,
-    .lightbox-next:focus-visible {
+    .lightbox-next:focus-visible,
+    .lightbox-fit:focus-visible,
+    .lightbox-fill:focus-visible {
       outline: 2px solid var(--secondary);
       outline-offset: 3px;
+    }
+
+    .lightbox-previous,
+    .lightbox-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.4rem;
+    }
+
+    .lightbox-previous {
+      left: max(1.5rem, env(safe-area-inset-left));
+    }
+
+    .lightbox-next {
+      right: max(1.5rem, env(safe-area-inset-right));
     }
 
     @media (max-width: 900px) {
@@ -227,47 +297,53 @@ const { images, title } = Astro.props;
         padding: 1.25rem 1.25rem 4rem;
       }
 
-      .lightbox-content {
-        grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
-        padding: 4.5rem 0.5rem 1.25rem;
-      }
-
-      .lightbox .fullscreen-image {
-        max-width: calc(100vw - 6rem);
-        max-height: calc(100dvh - 8rem);
-      }
-
       .close-modal-button,
       .lightbox-previous,
       .lightbox-next {
         width: 2.5rem;
         height: 2.5rem;
+        min-width: 2.5rem;
       }
 
       .close-modal-button {
-        top: 1rem;
-        right: 1rem;
+        top: max(1rem, env(safe-area-inset-top));
+        right: max(1rem, env(safe-area-inset-right));
+      }
+
+      .lightbox-sizing-controls {
+        top: max(1rem, env(safe-area-inset-top));
+        left: max(1rem, env(safe-area-inset-left));
+        gap: 0.35rem;
+      }
+
+      .lightbox-fit,
+      .lightbox-fill {
+        min-width: 3.25rem;
+        height: 2.5rem;
+        padding: 0 0.6rem;
+      }
+
+      .lightbox-previous {
+        left: max(0.75rem, env(safe-area-inset-left));
+      }
+
+      .lightbox-next {
+        right: max(0.75rem, env(safe-area-inset-right));
       }
     }
 
     @media (orientation: landscape) and (max-height: 600px) {
-      .lightbox-content {
-        padding: 3.25rem 0.5rem 0.75rem;
-      }
-
-      .lightbox .fullscreen-image {
-        max-width: calc(100vw - 6rem);
-        max-height: calc(100dvh - 4.5rem);
-      }
-
       .lightbox-counter {
-        padding-top: 0.4rem;
+        bottom: max(0.75rem, env(safe-area-inset-bottom));
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .lightbox-background img {
+      .lightbox-background img,
+      .lightbox-controls,
+      .lightbox.image-opening-fit .fullscreen-image {
         animation: none;
+        transition: none;
       }
     }
   </style>
