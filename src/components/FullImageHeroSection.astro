@@ -61,17 +61,21 @@ const { id } = Astro.props;
     z-index: 1;
   }
 
-  @media screen and (max-width: 991px){
+  .header-title {
+    width: 100%;
+  }
+
+  @media screen and (max-width: 991px) {
     .section-container {
       width: calc(100% - 10vw);
     }
   }
 
-  @media screen and (max-width: 479px){
+  @media screen and (max-width: 767px) {
     .section-container {
       text-align: center;
       align-items: center;
-      width: calc(100% - 2.5rem);
+      width: calc(100% - 2rem);
     }
   }
 

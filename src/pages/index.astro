@@ -16,12 +16,12 @@ const pageTitle = "Home";
 const description =
   "Nature, landscape and wildlife photography by Ben Gardiner, made in regional Victoria and across Australia.";
 
-const galleryLinks = [
-  { title: "Landscape", url: "/galleries/landscapes" },
-  { title: "Wildlife", url: "/galleries/wildlife" },
-  { title: "Nature", url: "/galleries/nature" },
-  { title: "Rural-Urban", url: "/galleries/rural-urban" },
-];
+const galleryLinks = {
+  landscape: "/galleries/landscapes",
+  wildlife: "/galleries/wildlife",
+  nature: "/galleries/nature",
+  ruralUrban: "/galleries/rural-urban",
+} as const;
 
 ---
 
@@ -29,8 +29,8 @@ const galleryLinks = [
   <FullImageHeroSection id={pageTitle.toLowerCase()}>
     <p class="eyebrow hero-eyebrow fade-in">Photography from regional Victoria</p>
     <h1 class="fade-in">
-      <span class="letter-highlight">B</span>en
-      <span class="letter-highlight">G</span>ardiner
+      <span class="letter-highlight">B</span>en{" "}
+      <span class="letter-highlight">G</span>ardiner{" "}
       <span class="letter-highlight">P</span>hotography
     </h1>
     <h3 id="subtitle" class="fade-in">
@@ -63,8 +63,7 @@ const galleryLinks = [
     <ButtonLink
       size="normal"
       btnText="Landscape Gallery"
-      btnLink={galleryLinks.find((gallery) => gallery.title === "Landscape")
-        .url}
+      btnLink={galleryLinks.landscape}
       customClass="mt-1"
     />
   </SingleGallerySection>
@@ -87,7 +86,7 @@ const galleryLinks = [
     <ButtonLink
       size="normal"
       btnText="Wildlife Gallery"
-      btnLink={galleryLinks.find((gallery) => gallery.title === "Wildlife").url}
+      btnLink={galleryLinks.wildlife}
       customClass="mt-1"
     />
   </SingleGallerySection>
@@ -110,7 +109,7 @@ const galleryLinks = [
   <ButtonLink
     size="normal"
     btnText="Nature Gallery"
-    btnLink={galleryLinks.find(gallery => gallery.title === "Nature").url}
+    btnLink={galleryLinks.nature}
     customClass="mt-1"
   />
 </SingleGallerySection>
@@ -133,7 +132,7 @@ const galleryLinks = [
   <ButtonLink
     size="normal"
     btnText="Rural & Urban Gallery"
-    btnLink={galleryLinks.find(gallery => gallery.title === "Rural-Urban").url}
+    btnLink={galleryLinks.ruralUrban}
     customClass="mt-1"
   />
 </SingleGallerySection>
@@ -236,10 +235,13 @@ const galleryLinks = [
 
   @media screen and (max-width: 767px) {
     h1 {
-      font-size: clamp(3rem, 13vw, 5rem);
+      max-width: 100%;
+      font-size: clamp(2.5rem, 11vw, 4.5rem);
+      text-wrap: balance;
     }
 
     #subtitle {
+      text-align: center;
       font-size: 0.7rem;
       letter-spacing: 0.12em;
     }
