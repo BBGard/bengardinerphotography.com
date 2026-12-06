@@ -4,8 +4,6 @@ import FullImageHeroSection from "../components/FullImageHeroSection.astro";
 import ContactForm from "../components/ContactForm.astro";
 import ButtonLink from "../components/ButtonLink.astro";
 import SingleGallerySection from "../components/SingleGallerySection.astro";
-import GalleryGrid from "../components/GalleryGrid.astro";
-import ImageQuote from "../components/ImageQuote.astro";
 import TextImageSection from "../components/TextImageSection.astro";
 import selfPortrait from "../assets/images/self-portrait-600.webp";
 import "../styles/global.css";
@@ -16,37 +14,27 @@ import ruralUrbanCover from "../assets/images/Gallery/rural-urban/rural-urban-26
 
 const pageTitle = "Home";
 const description =
-  "Ben Gardiner Photography Nature. Landscape. Wildlife. Gallery Gallery Astro Photography of the stars, the moon, the cosmos, and beyond. Seasons Summer, Autumn, Winter, Spring.Seasonal photography throughout the year. Landscapes The bush, the fog, the light, the landscape.Photography of Australia’s unique landscapes. Nature The natural world. Plants and bugs. Photography of the often overlooked aspects of … Home Read More »";
+  "Nature, landscape and wildlife photography by Ben Gardiner, made in regional Victoria and across Australia.";
 
-// Setup galleries
-const galleries = await Astro.glob("../pages/galleries/*.md");
+const galleryLinks = [
+  { title: "Landscape", url: "/galleries/landscapes" },
+  { title: "Wildlife", url: "/galleries/wildlife" },
+  { title: "Nature", url: "/galleries/nature" },
+  { title: "Rural-Urban", url: "/galleries/rural-urban" },
+];
 
-const galleryLinks = galleries.map((gallery) => {
-  return {
-    title: gallery.frontmatter.shortTitle,
-    url: gallery.url,
-  };
-});
-
-console.log("gallery links: ", galleryLinks);
-
-// Get images from supabase storage
-// const data = supabase.storage.from("photo-bucket").list("images");
-
-// console.log(data);
 ---
 
 <Layout title={pageTitle} description={description}>
   <FullImageHeroSection id={pageTitle.toLowerCase()}>
+    <p class="eyebrow hero-eyebrow fade-in">Photography from regional Victoria</p>
     <h1 class="fade-in">
       <span class="letter-highlight">B</span>en
       <span class="letter-highlight">G</span>ardiner
       <span class="letter-highlight">P</span>hotography
     </h1>
     <h3 id="subtitle" class="fade-in">
-      <span class="highlight-1">Nature.</span>
-      <span class="highlight-2">Landscape.</span>
-      <span class="highlight-3">Wildlife.</span>
+      Nature <span>/</span> Landscape <span>/</span> Wildlife
     </h3>
     <ButtonLink
       size="large"
@@ -63,25 +51,14 @@ console.log("gallery links: ", galleryLinks);
     direction="normal"
 
   >
-    <h3 class="fade-in">The Untamed Beauty of the Australian Landscape</h3>
+    <p class="eyebrow section-eyebrow fade-in">01 / Landscape</p>
+    <h3 class="fade-in">Land, light and changing seasons</h3>
     <p class="paragraph-text fade-in">
-      <strong>Ancient eucalyptus trees and vibrant wildflowers </strong>create a
-      rich tapestry of life. Enchanting fog transforms the landscape into an
-      ethereal vision, adding a touch of magic, while unique golden light bathes
-      the land, turning every moment into a masterpiece.
+      From quiet bush tracks to open coast, I photograph the Australian landscape
+      as it shifts through light, weather and season.
     </p>
     <p class="paragraph-text-emphasis fade-in">
-      This rugged landscape invites solitude and introspection.
-    </p>
-    <p class="paragraph-text fade-in">
-      <strong>Dramatic coastlines</strong> where powerful oceans meet serene beaches
-      offer a symphony of sight and sound. Lush rainforests, with towering trees
-      and dense undergrowth, reveal a primeval world rich with biodiversity and hidden
-      wonders.
-    </p>
-    <p class="paragraph-text-emphasis fade-in">
-      This gallery captures the essence of Australia's diverse and awe-inspiring
-      natural wonders.
+      Places to pause and look a little closer.
     </p>
     <ButtonLink
       size="normal"
@@ -98,26 +75,14 @@ console.log("gallery links: ", galleryLinks);
     imageAlt="Photo of kangaroos and koalas in their natural habitat."
 		direction="reverse"
   >
-    <h3 class="fade-in">The Remarkable Wildlife of Australia</h3>
+    <p class="eyebrow section-eyebrow fade-in">02 / Wildlife</p>
+    <h3 class="fade-in">A closer look at wild lives</h3>
     <p class="paragraph-text fade-in">
-      <strong>Australia's wildlife</strong> is a captivating blend of unique and
-      diverse species.
-      <strong> Kangaroos and koalas</strong>, iconic symbols of the country,
-      roam freely in their natural habitats.
-      <strong> Colorful parrots and exotic birds</strong> fill the skies, their vibrant
-      plumage and melodious calls creating a lively atmosphere.
-    </p>
-    <p class="paragraph-text fade-in">
-      <strong>Mysterious marsupials</strong> like the wombat add to the intrigue,
-      while the elusive platypus showcases nature's creativity.
-      <strong> Reptiles and amphibians</strong> such as the green tree frog reflect
-      the adaptability and resilience of Australian wildlife. Each species contributes
-      to a rich ecosystem, making Australia a sanctuary for nature lovers and wildlife
-      enthusiasts.
+      Patient encounters with the birds and animals that share this country, made
+      with care for their habitats and space.
     </p>
     <p class="paragraph-text-emphasis fade-in">
-      This gallery section showcases the remarkable diversity and uniqueness of
-      Australia's wildlife.
+      Wildlife, observed on its own terms.
     </p>
     <ButtonLink
       size="normal"
@@ -133,15 +98,14 @@ console.log("gallery links: ", galleryLinks);
   imageAlt="Photo of a waterfall in a lush Australian rainforest."
 	direction="normal"
 >
-  <h3 class="fade-in">The Tranquil Beauty of Nature</h3>
+  <p class="eyebrow section-eyebrow fade-in">03 / Nature</p>
+  <h3 class="fade-in">Small details, quiet worlds</h3>
   <p class="paragraph-text fade-in">
-    <strong>Australian nature</strong> is a sanctuary of tranquility and diversity. From lush rainforests with towering trees and dense undergrowth to serene waterfalls and winding rivers, the landscape is a testament to nature's artistry.
-  </p>
-  <p class="paragraph-text fade-in">
-    <strong>Native wildlife</strong> thrives in these natural habitats, adding to the richness and complexity of the ecosystem. Each corner reveals hidden wonders and invites exploration, making Australia a paradise for nature enthusiasts.
+    A study of the textures, patterns and small moments that can be easy to pass
+    by in the natural world.
   </p>
   <p class="paragraph-text-emphasis fade-in">
-    This gallery celebrates the serene beauty and biodiversity of nature.
+    A little more time with the overlooked.
   </p>
   <ButtonLink
     size="normal"
@@ -157,15 +121,14 @@ console.log("gallery links: ", galleryLinks);
   imageAlt="Photo of a quaint Australian rural town at sunset."
 	direction="reverse"
 >
-  <h3 class="fade-in">Australian Rural & Urban Landscapes</h3>
+  <p class="eyebrow section-eyebrow fade-in">04 / Places</p>
+  <h3 class="fade-in">Stories from familiar places</h3>
   <p class="paragraph-text fade-in">
-    From picturesque rural towns nestled in rolling hills to bustling urban centers pulsating with life, Australian landscapes offer a diverse tapestry of experiences.
-  </p>
-  <p class="paragraph-text fade-in">
-    <strong>Rural areas</strong> showcase vast open spaces, agricultural landscapes, and close-knit communities rooted in tradition and resilience. Meanwhile, <strong>urban environments</strong> boast modern architecture, cultural diversity, and vibrant cityscapes that never sleep.
+    Quiet roads, small towns and the edges where built spaces meet the landscape.
+    A collection shaped by everyday encounters.
   </p>
   <p class="paragraph-text-emphasis fade-in">
-    This gallery section captures the essence of both rural charm and urban vibrancy in Australia.
+    The character of a place, held in a frame.
   </p>
   <ButtonLink
     size="normal"
@@ -177,42 +140,23 @@ console.log("gallery links: ", galleryLinks);
 
 
 
-  <!-- <section id="gallery">
-    <h2>Gallery</h2>
-    <GalleryGrid />
-  </section> -->
-
-  <!-- <ImageQuote id="home-quote" author="Carl Sagan">
-    <p class="block-quote">
-      “Our planet is a lonely speck in the great enveloping cosmic dark.
-      <br /><br />In our obscurity, in all this vastness, there is no hint that
-      help will come from elsewhere to save us from ourselves...<br /><br
-      />...Like it or not, for the moment the Earth is where we make our
-      stand...<br /><br />…To me, it underscores our responsibility to deal more
-      kindly with one another, and to preserve and cherish the pale blue dot,
-      the only home we've ever known.”
-      <br /><br />
-      - Carl Sagan -
-    </p>
-  </ImageQuote> -->
-
   <TextImageSection
     id="about"
-    title="About Me"
+    title="A slower look at the natural world"
     imageSrc={selfPortrait.src}
     imageAlt="Ben Gardiner"
-    btnLink="/about"
-    btnText="Learn More"
+    btnLink="/#home-contact"
+    btnText="Get in touch"
   >
     <p class="fade-in">
-      Born and raised in country Victoria, I've always had a fascination with
-      the natural world.
+      Born and raised in country Victoria, I have always felt most at home
+      outside, taking time to notice the details of a place.
     </p>
     <p class="fade-in">
-      This website is a small snippet of the things I've found interesting,
-      beautiful, unique and amazing.
+      This collection brings together the landscapes, wildlife and small
+      encounters that have held my attention along the way.
     </p>
-    <p class="fade-in">I hope you enjoy!</p>
+    <p class="fade-in">Thank you for taking a look.</p>
   </TextImageSection>
 
   <section id="home-contact">
@@ -235,52 +179,73 @@ console.log("gallery links: ", galleryLinks);
 <style>
   #home-contact {
     text-align: center;
-    min-height: 100svh;
+    min-height: auto;
     position: static;
     width: 100%;
-
-    margin-bottom: 0;
+    padding: 7rem 0;
+    background: #eae8df;
   }
 
   #home-contact p {
-    color: var(--secondary);
-    font-weight: 500;
+    color: var(--color-dark-grey);
+    font-weight: 400;
   }
 
   #subtitle span {
-    font-size: 1.5rem;
-  }
-
-  @media screen and (max-width: 991px) {
-    #subtitle span {
-      font-size: 1.2rem;
-    }
-  }
-
-  #quote-text {
-    max-width: 600px;
+    color: var(--color-active-link);
+    padding: 0 0.4rem;
   }
 
   h1 {
-    font-size: 5rem;
-    line-height: 4.5rem;
+    max-width: 1000px;
+    font-size: clamp(3.2rem, 8.5vw, 8rem);
+    line-height: 0.85;
   }
 
-  @media screen and (max-width: 991px) {
-    h1 {
-      font-size: 4rem;
-      line-height: 4rem;
-    }
+  #subtitle {
+    margin: 1.5rem 0 0;
+    color: var(--secondary);
+    font-family: var(--font-primary);
+    font-size: 0.82rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  #subtitle::after {
+    display: none;
+  }
+
+  .hero-eyebrow {
+    color: rgba(245, 243, 237, 0.82);
+  }
+
+  .section-eyebrow {
+    margin-bottom: 0.75rem;
+    color: var(--color-green);
+  }
+
+  .paragraph-text-emphasis {
+    color: var(--color-green);
+    font-family: var(--font-secondary);
+    font-size: 1.45rem;
+    font-style: normal;
+    line-height: 1.2;
   }
 
   @media screen and (max-width: 767px) {
     h1 {
-      font-size: 3rem;
-      line-height: 3rem;
+      font-size: clamp(3rem, 13vw, 5rem);
     }
 
     #subtitle {
-      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+    }
+
+    #home-contact {
+      padding: 5rem 0;
     }
   }
 </style>

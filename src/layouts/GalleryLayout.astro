@@ -7,22 +7,28 @@ import GallerySection from "../components/GallerySection.astro";
 
 const { frontmatter } = Astro.props;
 
-// Get all images in the gallery folder
-const landscapes = await Astro.glob("../assets/images/Gallery/landscape/*");
-const nature = await Astro.glob("../assets/images/Gallery/nature/*");
-const wildlife = await Astro.glob("../assets/images/Gallery/wildlife/*");
-const ruralUrban = await Astro.glob("../assets/images/Gallery/rural-urban/*");
+const allImages = Object.entries(
+  import.meta.glob<{ default: ImageMetadata }>(
+    "../assets/images/Gallery/**/*.jpg",
+    { eager: true }
+  )
+).map(([path, image]) => ({ path, ...image }));
+type GalleryImage = {
+  default: {
+    src: string;
+    width: number;
+    height: number;
+  };
+};
 
-const allImages = [...landscapes, ...nature, ...wildlife, ...ruralUrban];
-
-// Shuffel order of images
-allImages.sort(() => Math.random() - 0.5);
-// const allImages = await Astro.glob("../assets/images/Gallery/*.webp");
-
-// Filter the images to only include the ones that match the gallery name
-const images = allImages.filter((image) => {
-  return image.default.src.includes(frontmatter.shortTitle.toLowerCase());
-});
+const galleryPath = frontmatter.shortTitle.toLowerCase();
+const images = allImages
+  .filter(
+    (image): image is typeof image & GalleryImage =>
+      image.path.includes(`/Gallery/${galleryPath}/`)
+  )
+  .map(({ default: image }) => ({ default: image }))
+  .sort(() => Math.random() - 0.5);
 ---
 
 <Layout title={frontmatter.title} description={frontmatter.description}>
@@ -33,5 +39,5 @@ const images = allImages.filter((image) => {
       }
     </h1>
   </FullImageHeroSection>
-  <GallerySection images={images} />
+  <GallerySection images={images} title={frontmatter.title} />
 </Layout>

@@ -1,64 +1,103 @@
-const lightboxImages = document.querySelectorAll(".lightbox-image"); // Select all images with the lightbox-image class
-const lightbox = document.querySelector(".lightbox"); // Select the lightbox container
-const returnToTopButton = document.querySelector('.return-to-top'); // Select the return to top button
-const closeModalButton = document.querySelector('.close-modal'); // Select the close modal button
+const gallery = document.querySelector(".gallery-container");
+const lightbox = document.querySelector(".lightbox");
 
-// If the lightboxImages variable is not null, loop through each image and add an event listener to each image
-if (lightboxImages) {
-  lightboxImages.forEach((image) => {
-    image.addEventListener("click", (event) => {
-      lightbox.querySelector("img").src = event.target.src; // Set the src attribute of the image in the lightbox to the src attribute of the image that was clicked
-      lightbox.querySelector("img").alt = event.target.alt; // Set the alt attribute of the image in the lightbox to the alt attribute of the image that was clicked
-      lightbox.classList.add("active"); // Add the active class to the lightbox container to show the lightbox
+if (gallery instanceof HTMLElement && lightbox instanceof HTMLDialogElement) {
+  const images = Array.from(gallery.querySelectorAll(".lightbox-image"));
+  const viewerImage = lightbox.querySelector(".fullscreen-image");
+  const counter = lightbox.querySelector(".lightbox-counter");
+  const closeButton = lightbox.querySelector(".close-modal-button");
+  const previousButton = lightbox.querySelector(".lightbox-previous");
+  const nextButton = lightbox.querySelector(".lightbox-next");
+  const returnToTopButton = document.querySelector(".return-to-top");
+  let currentIndex = 0;
+  let touchStart;
 
-      // Toggle the no-scroll class on the body
-      document.querySelector("body").classList.toggle("no-scroll");
+  if (
+    viewerImage instanceof HTMLImageElement &&
+    counter instanceof HTMLElement &&
+    closeButton instanceof HTMLButtonElement &&
+    previousButton instanceof HTMLButtonElement &&
+    nextButton instanceof HTMLButtonElement
+  ) {
+    const showImage = (index) => {
+      currentIndex = (index + images.length) % images.length;
+      const image = images[currentIndex];
 
-      // Hide the return to top button when the lightbox is open
-      if(!returnToTopButton.classList.contains('hidden')) {
-        console.log('yep here')
-        returnToTopButton.classList.add('hidden');
-        returnToTopButton.style.display = "none"; // Fix for mobile
-      }
+      if (!(image instanceof HTMLImageElement)) return;
 
-      // Show the close modal
-      closeModalButton.removeAttribute('hidden');
+      viewerImage.src = image.currentSrc || image.src;
+      viewerImage.alt = image.alt;
+      counter.textContent = `${currentIndex + 1} / ${images.length}`;
+    };
 
+    const stepImage = (direction) => showImage(currentIndex + direction);
+
+    gallery.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const image = target.closest("img.lightbox-image");
+      if (!(image instanceof HTMLImageElement)) return;
+
+      const index = images.indexOf(image);
+      if (index < 0) return;
+
+      showImage(index);
+      lightbox.showModal();
+      document.body.classList.add("no-scroll");
+      returnToTopButton?.classList.add("hidden");
+      closeButton.focus();
     });
-  });
-}
 
-// If the lightbox variable is not null, add an event listener to the lightbox container to close on click
-if(lightbox) {
-  lightbox.addEventListener("click", () => {
-    lightbox.classList.remove("active");
+    closeButton.addEventListener("click", () => lightbox.close());
+    previousButton.addEventListener("click", () => stepImage(-1));
+    nextButton.addEventListener("click", () => stepImage(1));
 
-    // Remove the no-scroll class from the body
-    document.querySelector("body").classList.remove("no-scroll");
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
 
-    // Show the return to top button when the lightbox is closed
-    if(returnToTopButton.classList.contains('hidden')) {
-      returnToTopButton.classList.remove('hidden');
-    }
+    lightbox.addEventListener("close", () => {
+      document.body.classList.remove("no-scroll");
+      returnToTopButton?.classList.remove("hidden");
+    });
 
-    // Hide the close modal
-    closeModalButton.setAttribute('hidden', 'true');
-  });
-}
+    document.addEventListener("keydown", (event) => {
+      if (!lightbox.open) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        lightbox.close();
+        return;
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepImage(-1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepImage(1);
+      }
+    });
 
-if(closeModalButton) {
-  closeModalButton.addEventListener("click", () => {
-    lightbox.classList.remove("active");
+    viewerImage.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch") touchStart = [event.clientX, event.clientY];
+    });
 
-    // Remove the no-scroll class from the body
-    document.querySelector("body").classList.remove("no-scroll");
+    viewerImage.addEventListener("pointerup", (event) => {
+      if (!touchStart || event.pointerType !== "touch") return;
 
-    // Show the return to top button when the lightbox is closed
-    if(returnToTopButton.classList.contains('hidden')) {
-      returnToTopButton.classList.remove('hidden');
-    }
+      const [startX, startY] = touchStart;
+      const deltaX = event.clientX - startX;
+      const deltaY = event.clientY - startY;
+      touchStart = undefined;
 
-    // Hide the close modal
-    closeModalButton.setAttribute('hidden', 'true');
-  });
+      if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        stepImage(deltaX < 0 ? 1 : -1);
+      }
+    });
+
+    viewerImage.addEventListener("pointercancel", () => {
+      touchStart = undefined;
+    });
+  }
 }

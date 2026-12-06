@@ -1,19 +1,18 @@
 ---
-import emailIcon from "../assets/email_icon.svg";
 import Divider from "./Divider.astro";
-import ButtonLink from "./ButtonLink.astro";
 ---
 
 <div class="form-container">
   <div class="contact-form-container fade-in">
-    <h2>Get in touch!</h2>
+    <p class="eyebrow">Say hello</p>
+    <h2>Start a conversation</h2>
     <!-- <p>Questions? Enquiries? Feedback?</p>
     <p>I'd love to hear from you!</p>
     <p>Send me an email and I'll get back to you as soon as I can.</p> -->
-    <p>Prints, downloads, tips, etc.</p>
-    <p>If you have any question at all, feel free to ask.</p>
+    <p>Questions about a print, a photograph, or the places in this collection? I'd be glad to hear from you.</p>
     <Divider margin="small" />
     <form
+      id="form"
       class="contact-form"
       action="https://api.web3forms.com/submit"
       method="POST"
@@ -26,7 +25,7 @@ import ButtonLink from "./ButtonLink.astro";
       <input
         type="hidden"
         name="from_name"
-        value="Ben Gardiner Phoptography"
+        value="Ben Gardiner Photography"
       />
       <!-- More customization options available in the docs: https://docs.web3forms.com -->
       <!-- Optional: Custom Redirection or Thank you Page
@@ -77,7 +76,7 @@ import ButtonLink from "./ButtonLink.astro";
             required></textarea>
         </div>
       </div>
-      <button class="form-submit" type="submit">Send Message</button>
+      <button class="form-submit" type="submit">Send message</button>
     </form>
 
     <a
@@ -85,15 +84,6 @@ import ButtonLink from "./ButtonLink.astro";
       target="_blank">ben.gardiner.photography@gmail.com</a
     >
     <Divider />
-    <div class="site-contact">
-      <p>Interested in the design of this website?</p>
-      <p>
-        Reach out to me over at <a
-          href="https://bbgard.github.io/"
-          target="_blank">bbgard.github.io</a
-        >
-      </p>
-    </div>
   </div>
 </div>
 
@@ -102,9 +92,10 @@ import ButtonLink from "./ButtonLink.astro";
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100%;
+    min-height: 100%;
     width: 100%;
-    margin-bottom: 2rem;
+    padding: 0 1.25rem;
+    margin: 0;
   }
 
   .contact-form-container {
@@ -112,21 +103,19 @@ import ButtonLink from "./ButtonLink.astro";
     flex-direction: column;
     justify-content: center;
     /* align-items: center; */
-    width: 80%;
-    max-width: 600px;
-    padding: 2rem;
-    border-radius: 1rem;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    width: min(100%, 680px);
+    padding: clamp(1.5rem, 5vw, 4rem);
+    background-color: var(--color-off-white);
   }
 
   .contact-form-container h2 {
-    margin-bottom: 1rem;
-    /* text-align: left; */
+    margin-bottom: 1.25rem;
+    text-align: left;
   }
 
   .contact-form-container h2::after {
-    width: 70%;
-    /* margin: 0.5rem 0 1rem 0; */
+    width: 2.5rem;
+    margin: 1rem 0 1.25rem;
   }
 
   .contact-form-container p {
@@ -135,12 +124,12 @@ import ButtonLink from "./ButtonLink.astro";
 
   a {
     margin-top: 1rem;
-    color: var(--color-gold);
+    color: var(--color-green);
     text-decoration: none;
   }
 
   a:hover {
-    color: var(--color-green);
+    color: var(--primary);
     text-decoration: underline;
   }
 
@@ -148,7 +137,7 @@ import ButtonLink from "./ButtonLink.astro";
   .form-group-container {
     display: grid;
     gap: 1rem;
-    margin-top: 2rem;
+    margin-top: 1.5rem;
   }
 
   .form-group {
@@ -164,11 +153,12 @@ import ButtonLink from "./ButtonLink.astro";
   .form-input,
   .form-textarea {
     padding: 0.5rem;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #d5d3c9;
     display: flex;
     height: 2.5rem;
     width: 100%;
-    border-radius: 0.375rem;
+    border-radius: 0;
+    background: transparent;
     font-size: 0.875rem;
     line-height: 1.25rem;
     text-align: left;
@@ -176,12 +166,12 @@ import ButtonLink from "./ButtonLink.astro";
 
   .form-input::placeholder, .form-textarea::placeholder
    {
-    color: #6b7280;
+    color: #77796f;
   }
 
   .form-input:focus-visible,
   .form-textarea:focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 1px solid var(--color-green);
     outline-offset: 2px;
   }
 
@@ -192,40 +182,25 @@ import ButtonLink from "./ButtonLink.astro";
   .form-submit {
     width: 100%;
     margin-top: 1.2rem;
-    background-color: var(--color-gold);
-    color: #fff;
-    padding: 0.6rem 1rem;
-    border-radius: 0.375rem;
-    transition: all 0.2s ease-in-out;
+    background-color: var(--color-green);
+    color: var(--secondary);
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-green);
+    border-radius: 0;
+    font-family: var(--font-primary);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background-color 0.25s ease, color 0.25s ease;
     cursor: pointer;
   }
 
   .form-submit:hover {
-    background-color: var(--color-green);
-    color: var(--secondary);
-    transform: scale(1.1);
+    background-color: transparent;
+    color: var(--color-green);
   }
 
   /* End Form */
-
-  .site-contact {
-    margin-top: 1rem;
-    text-align: center;
-  }
-
-  .site-contact p {
-    font-size: var(--font-size-4);
-  }
-
-  .site-contact a {
-    color: var(--color-gold);
-    text-decoration: none;
-  }
-
-  .site-contact a:hover {
-    color: var(--color-green);
-    text-decoration: underline;
-  }
 
   @media (max-width: 768px) {
     .contact-form-container {

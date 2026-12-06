@@ -21,7 +21,7 @@ const { id, imageSrc, imageAlt, direction } = Astro.props;
 >
   <div class={ direction === "reverse" ? "single-gallery-container-reverse" : "single-gallery-container"}>
     <div class="photo-block-66 fade-in">
-      <img src={Astro.props.imageSrc} alt={Astro.props.imageAlt} />
+      <img src={imageSrc} alt={imageAlt} />
     </div>
     <div class="text-block-33">
       <!-- Insert custom content here -->
@@ -37,14 +37,15 @@ const { id, imageSrc, imageAlt, direction } = Astro.props;
     flex-direction: row;
     align-items: center;
     width: 100%;
-    height: 100svh;
+    min-height: 90svh;
     display: flex;
+    padding: 5rem 0;
   }
 
   .single-gallery-container {
     grid-column-gap: 0px;
     grid-row-gap: 0px;
-    background-color: var(--off-white);
+    background-color: var(--color-off-white);
     flex-flow: row;
     flex: 0 auto;
     order: 0;
@@ -53,17 +54,18 @@ const { id, imageSrc, imageAlt, direction } = Astro.props;
     align-items: center;
     width: 100%;
     max-width: none;
-    height: 100%;
-    padding-top: 0%;
-    padding-left: 2rem;
-    padding-right: 2rem;
+    min-height: 100%;
+    padding: 0 5vw;
+    gap: clamp(2rem, 5vw, 6rem);
+    max-width: 1600px;
+    margin: 0 auto;
     display: flex;
   }
 
   .single-gallery-container-reverse {
     grid-column-gap: 0px;
     grid-row-gap: 0px;
-    background-color: var(--off-white);
+    background-color: var(--color-off-white);
     flex-flow: row-reverse;
     flex: 0 auto;
     order: 0;
@@ -72,28 +74,27 @@ const { id, imageSrc, imageAlt, direction } = Astro.props;
     align-items: center;
     width: 100%;
     max-width: none;
-    height: 100%;
-    padding-top: 0%;
-    padding-left: 2rem;
-    padding-right: 2rem;
+    min-height: 100%;
+    padding: 0 5vw;
+    gap: clamp(2rem, 5vw, 6rem);
+    max-width: 1600px;
+    margin: 0 auto;
     display: flex;
 
   }
 
   .photo-block-66 {
-    width: 100%;
-    max-width: 66%;
-    padding: 2rem;
+    width: 64%;
+    max-width: 64%;
 
   }
 
   .photo-block-66 img {
-    background-color: var(--color-off-white);
-    border-radius: 2px;
-    max-width: 100%;
-    margin-right: 0;
-    padding: 0.5rem;
-    box-shadow: 3px 3px 10px 1px rgba(0, 0, 0, 0.2);
+    display: block;
+    width: 100%;
+    height: min(64vh, 680px);
+    object-fit: cover;
+    border-radius: 1px;
   }
 
 
@@ -101,53 +102,58 @@ const { id, imageSrc, imageAlt, direction } = Astro.props;
     flex: 0 auto;
     order: 0;
     align-self: auto;
-    width: 100%;
-    max-width: 33%;
-    padding-top: 2rem;
+    width: 36%;
+    max-width: 36%;
   }
 
   @media screen and (max-width: 991px) {
     .single-gallery-section {
-      height: 100%;
-      padding-top: 2rem;
-      padding-bottom: 2rem;
+      min-height: auto;
+      padding: 3.5rem 0;
     }
 
     .single-gallery-container {
       flex-flow: column;
-      height: 100%;
+      min-height: auto;
+      padding: 0 7vw;
     }
 
     .single-gallery-container-reverse {
       flex-flow: column;
-      height: 100%;
+      min-height: auto;
+      padding: 0 7vw;
     }
 
     .photo-block-66 {
+      width: 100%;
       max-width: 100%;
     }
 
     .text-block-33 {
+      width: 100%;
       max-width: 100%;
-      padding-left: 2rem;
-      padding-right: 2rem;
     }
   }
 
   @media screen and (max-width: 479px) {
     .single-gallery-container {
-        padding-left: 0;
-        padding-right: 0;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
     }
 
     .single-gallery-container-reverse {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .text-block-33, .photo-block-66 {
         padding-left: 0;
         padding-right: 0;
     }
 
-    .text-block-33, .photo-block-66 {
-        padding-left: 1rem;
-        padding-right: 1rem;
+    .photo-block-66 img {
+      height: 58vw;
+      min-height: 240px;
     }
 }
 </style>

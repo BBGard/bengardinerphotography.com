@@ -1,4 +1,6 @@
 window.onload = function () {
-  // Reset the form fields when the page loads
-  document.getElementById("form").reset();
+  const form = document.getElementById("form");
+  if (form instanceof HTMLFormElement) {
+    form.reset();
+  }
 };

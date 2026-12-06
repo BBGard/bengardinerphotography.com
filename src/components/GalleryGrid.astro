@@ -5,9 +5,6 @@
  */
 import ImageCard from "./ImageCard.astro"
 
-// Images
-import astroCover from "../assets/images/Covers/astro-cover.webp"
-import seasonsCover from "../assets/images/Covers/seasons-cover.webp"
 import landscapesCover from "../assets/images/Covers/landscapes-cover.webp"
 import natureCover from "../assets/images/Covers/nature-cover.webp"
 import ruralCover from "../assets/images/Covers/rural-cover.webp"
@@ -19,39 +16,21 @@ interface Props {
   size?: "small" | "large";
 }
 
-const galleries = await Astro.glob("../pages/galleries/*.md");
-
-const galleryLinks = galleries.map(gallery => {
-  return {
-    title: gallery.frontmatter.shortTitle,
-    url: gallery.url
-  }
-});
+const galleryLinks = [
+  { title: "Landscape", url: "/galleries/landscapes" },
+  { title: "Nature", url: "/galleries/nature" },
+  { title: "Wildlife", url: "/galleries/wildlife" },
+  { title: "Rural-Urban", url: "/galleries/rural-urban" },
+];
 
 const {fullTitles = false, showDescriptions = true, size="small"} = Astro.props;
 
 ---
 <div class={size === "large" ? "gallery-grid-large" : "gallery-grid-small"}>
   <ImageCard
-    imgSrc={astroCover.src}
-    imgAlt="Astro Photography"
-    title={fullTitles ? "Astro Photography" : "Astro"}
-    description={showDescriptions ? "Photography of the stars, the moon, the cosmos, and beyond." : ""}
-    link={galleryLinks.find(gallery => gallery.title === "Astrophotography").url}
-    size={size}
-  />
-  <ImageCard
-    imgSrc={seasonsCover.src}
-    imgAlt="Seasons"
-    title="Seasons"
-    description={showDescriptions ? "Summer, Autumn, Winter, Spring. Seasonal photography throughout the year." : ""}
-    link={galleryLinks.find(gallery => gallery.title === "Seasons").url}
-    size={size}
-  />
-  <ImageCard
     imgSrc={landscapesCover.src}
     imgAlt="Landscapes"
-    title="Landscapes"
+    title={fullTitles ? "Landscape Photography" : "Landscape"}
     description={showDescriptions ? "The bush, the fog, the light, the landscape. Photography of Australia's unique landscapes." : ""}
     link={galleryLinks.find(gallery => gallery.title === "Landscape").url}
     size={size}
@@ -66,10 +45,10 @@ const {fullTitles = false, showDescriptions = true, size="small"} = Astro.props;
   />
   <ImageCard
     imgSrc={ruralCover.src}
-    imgAlt="Rural"
-    title="Rural"
-    description={showDescriptions ? "Farms, fields and small towns. The classic Australian rural landscapes and their features." : ""}
-    link={galleryLinks.find(gallery => gallery.title === "Rural").url}
+    imgAlt="Rural and urban places"
+    title="Rural & Urban"
+    description={showDescriptions ? "Quiet roads, small towns and the edges where built spaces meet the landscape." : ""}
+    link={galleryLinks.find(gallery => gallery.title === "Rural-Urban").url}
     size={size}
   />
   <ImageCard

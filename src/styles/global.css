@@ -2,7 +2,7 @@
     The new CSS reset - version 1.8.4 (last updated 14.2.2023)
     GitHub page: https://github.com/elad2412/the-new-css-reset
 ***/
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Playfair+Display:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap');
 
 /*
     Remove all the styles of the "User-Agent-Stylesheet", except for the 'display' property
@@ -108,34 +108,31 @@ meter {
 
 :root {
   /* Define variables */
-  /* Theme: elegant newspaper style */
-  /* Colors */
-  --primary: #303030;
-  --secondary: #FAFAFA;
-  --color-gold: #E9B44C;
-  --color-off-white: #f9f7f5;
-  --color-active-link: #fcd73e;
-  --color-dark-grey: #54595F;
-  --color-light-grey: #7A7A7A;
-  --color-green: #566844;
-  --accent: #4c4c4c;
-  --accent-light: #a1a1a1;
-  --accent-form: #e7e7e7;
-  --accent-transparent: rgba(76, 76, 76, 0.6);
-  --color-nav: rgba(0, 0, 0, 0.6);
-  --color-nav-opaque: rgba(0, 0, 0, 0.9);
-  --accent-color: #a800ab;
-  --accent-color-light: #fdf6ff;
-  --accent-color-transparent: rgba(168, 0, 171, 0.6);
-  --background-light: #ffffff;
-  --background-nav: #ececec;
-  --background-dark: #000000;
-
-
+  /* Colours */
+  --primary: #252b25;
+  --secondary: #f5f3ed;
+  --color-gold: #a18d6b;
+  --color-off-white: #f5f3ed;
+  --color-active-link: #d3c7ae;
+  --color-dark-grey: #4e554e;
+  --color-light-grey: #c9c7bd;
+  --color-green: #596653;
+  --accent: #3b433b;
+  --accent-light: #8d9187;
+  --accent-form: #e7e5dd;
+  --accent-transparent: rgba(59, 67, 59, 0.35);
+  --color-nav: rgba(29, 35, 29, 0.34);
+  --color-nav-opaque: rgba(37, 43, 37, 0.96);
+  --accent-color: #8a8b73;
+  --accent-color-light: #f5f3ed;
+  --accent-color-transparent: rgba(89, 102, 83, 0.35);
+  --background-light: #f5f3ed;
+  --background-nav: #e8e6de;
+  --background-dark: #171a17;
 
   /* Fonts */
-  --font-primary: 'Montserrat', -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
-  --font-secondary: 'Playfair Display', 'Nimbus Mono PS', 'Courier New', monospace;
+  --font-primary: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-secondary: 'Cormorant Garamond', Georgia, serif;
   --font-system: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
   /* --font-logo: 'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive; */
   --font-code: 'Fira Code', monospace;
@@ -162,7 +159,7 @@ meter {
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.7em;
+  line-height: 1.7;
 }
 
 
@@ -170,12 +167,10 @@ body {
 html, body {
   font-family: var(--font-primary);
   background-color: var(--color-off-white);
-  background-size: 224px;
   scroll-behavior: smooth;
   margin: 0;
   min-height: 100%;
   text-rendering: optimizeLegibility;
-  scroll-behavior: smooth;
   animation: fadein 1s;
 }
 
@@ -197,52 +192,43 @@ img {
 /* Text */
 
 h1 {
-  font-size: var(--font-size-title-1);
+  font-size: clamp(3.5rem, 8vw, 7rem);
   font-family: var(--font-secondary);
-  font-weight: 700;
-  /* line-height: 1.2em; */
-  line-height: calc(1.3 * var(--font-size-title-1));
+  font-weight: 500;
+  line-height: 0.88;
   margin: 0;
-  /* margin-bottom: 1rem; */
+  letter-spacing: -0.035em;
   color: var(--secondary);
 }
 
 h2 {
-  font-size: var(--font-size-title-2);
+  font-size: clamp(2.4rem, 4vw, 4rem);
   margin: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
   font-family: var(--font-secondary);
-  font-weight: 600;
-  /* line-height: 1.2em; */
-  line-height: calc(1.3 * var(--font-size-title-2));
-  /* margin-bottom: 2rem; */
+  font-weight: 500;
+  line-height: 1;
   text-align: center;
-  color: var(--color-green);
+  color: var(--primary);
 }
 
-/* Underline for the h2 */
 h2::after {
   content: "";
   display: block;
-  width: 50%;
-  height: 0.25rem;
+  width: 2.5rem;
+  height: 1px;
   background-color: var(--color-gold);
-  border-radius: 0.25rem;
-  margin: 0.5rem auto 1rem auto;
+  margin: 1rem auto 0;
 }
 
 h3 {
-  /* font-size: var(--font-size-title-3);
-  font-weight: 500;
-  margin: 0;
-  margin-bottom: 1rem; */
-  color: var(--color-green);
+  color: var(--primary);
   text-align: left;
-  margin-bottom: 2rem;
-  font-family: Playfair Display, sans-serif;
-  font-size: 3rem;
-  font-weight: 600;
-  line-height: 3rem;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-secondary);
+  font-size: clamp(2rem, 3vw, 3.25rem);
+  font-weight: 500;
+  line-height: 0.98;
 }
 
 h4 {
@@ -268,11 +254,12 @@ h6 {
 
 p {
   font-family: var(--font-primary);
-  line-height: calc(1.3 * var(--font-size-3));
+  line-height: 1.75;
   margin: 0;
   margin-bottom: 1rem;
-  font-size: var(--font-size-3);
+  font-size: 1rem;
   font-weight: 400;
+  color: var(--color-dark-grey);
 }
 
 .paragraph-text {
@@ -293,12 +280,12 @@ strong {
 }
 
 a {
-  color: var(--accent);
+  color: var(--color-green);
   text-decoration: none;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--primary);
 }
 
 ul {
@@ -345,13 +332,12 @@ blockquote {
 /* Sections */
 
 section {
-  /* height: 100svh; */
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  margin-bottom: 10%;
+  margin-bottom: 0;
 }
 /*
 .header-image {
@@ -403,6 +389,14 @@ section {
   animation: color-change-3 10s infinite alternate;
 }
 
+.letter-highlight,
+.highlight-1,
+.highlight-2,
+.highlight-3 {
+  animation: none;
+  color: inherit;
+}
+
 
 #home-quote {
   background-image: url("../assets/images/astro-bg.webp"),
@@ -437,25 +431,23 @@ blockquote p {
 /* Gallery Images */
 .gallery-item {
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  /* border-radius: 0.5rem; */
-  /* box-shadow: 0 0 10px rgba(0, 0, 0, 0.2); */
-    box-shadow: 3px 3px 10px 1px rgba(0, 0, 0, 0.2);
-    transition: transform 0.2s ease-in-out;
-
+  background-color: #e8e6de;
+  transition: transform 0.35s ease;
 }
 
 .gallery-item img {
   width: 100%;
   height: 100%;
-  padding: 0.5rem;
   object-fit: cover;
-  background-color: var(--color-off-white);
+  display: block;
+  transition: transform 0.7s ease;
 }
 
-.gallery-item:hover {
-  transform: scale(1.05);
+.gallery-item:hover img {
+  transform: scale(1.025);
 }
 /* End Sections */
 
@@ -464,28 +456,28 @@ blockquote p {
 /* Buttons */
 .btn {
   display: inline-block;
-  /* padding: 1rem 2rem; */
-  border: 2px solid var(--color-gold);
-  border-radius: 1rem;
-  /* background-color: var(--color-gold); */
+  border: 1px solid rgba(245, 243, 237, 0.7);
+  border-radius: 0;
+  background-color: transparent;
   color: var(--secondary);
   text-decoration: none;
   text-align: center;
-  letter-spacing: 2px;
-  line-height: 20px;
-  font-size: var(--font-size-3);
-  color: var(--secondary);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  font-size: 0.82rem;
   font-family: var(--font-primary);
   font-weight: 500;
+  text-transform: uppercase;
   cursor: pointer;
-  padding: 0.6rem 1rem;
-  transition: all 0.2s ease-in-out;
+  padding: 0.9rem 1.25rem;
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .btn:hover {
   text-decoration: none;
-  background-color: var(--color-green);
-  transform: scale(1.1);
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--primary);
 }
 
 .button-group {
@@ -534,6 +526,32 @@ blockquote p {
 
   cursor: not-allowed;
 
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--color-active-link);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+::selection {
+  color: var(--secondary);
+  background: var(--color-green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Margins */
